@@ -1,1930 +1,524 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Lovis Ebeling — Développement informatique</title>
+    <title>Lovis Ebeling — Portfolio</title>
+    <meta name="description" content="Portfolio de Lovis Ebeling, étudiant en développement informatique à IGENSIA Tech.">
 
-    <meta
-        name="description"
-        content="Portfolio de Lovis Ebeling, étudiant en développement informatique."
-    >
-
-
-    <!-- ==================================================
-         FAVICON
-    =================================================== -->
-
-    <link
-        rel="icon"
-        type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%238b5cf6'/%3E%3Ctext x='50' y='67' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ELE%3C/text%3E%3C/svg%3E"
-    >
-
-
-    <!-- ==================================================
-         TAILWIND CSS
-    =================================================== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%238b5cf6'/%3E%3Ctext x='50' y='65' font-size='42' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ELE%3C/text%3E%3C/svg%3E">
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <script>
-
-        tailwind.config = {
-
-            theme: {
-
-                extend: {
-
-                    colors: {
-                        primary: "#8b5cf6"
-                    },
-
-                    animation: {
-
-                        "fade-in":
-                            "fadeIn 1s ease-out forwards",
-
-                        "fade-up":
-                            "fadeUp 0.8s ease-out forwards",
-
-                        "float":
-                            "float 4s ease-in-out infinite",
-
-                        "pulse-slow":
-                            "pulseSlow 3s ease-in-out infinite"
-
-                    },
-
-                    keyframes: {
-
-                        fadeIn: {
-
-                            "0%": {
-                                opacity: "0"
-                            },
-
-                            "100%": {
-                                opacity: "1"
-                            }
-
-                        },
-
-                        fadeUp: {
-
-                            "0%": {
-                                opacity: "0",
-                                transform: "translateY(30px)"
-                            },
-
-                            "100%": {
-                                opacity: "1",
-                                transform: "translateY(0)"
-                            }
-
-                        },
-
-                        float: {
-
-                            "0%, 100%": {
-                                transform: "translateY(0)"
-                            },
-
-                            "50%": {
-                                transform: "translateY(-10px)"
-                            }
-
-                        },
-
-                        pulseSlow: {
-
-                            "0%, 100%": {
-                                opacity: "0.5"
-                            },
-
-                            "50%": {
-                                opacity: "1"
-                            }
-
-                        }
-
-                    }
-
-                }
-
-            }
-
-        };
-
-    </script>
-
-
-    <!-- ==================================================
-         CSS PERSONNALISÉ
-    =================================================== -->
-
     <style>
-
         html {
             scroll-behavior: smooth;
         }
-
 
         body {
             overflow-x: hidden;
         }
 
-
-        /* Barre de progression */
-
-        #progressBar {
-
-            position: fixed;
-
-            top: 0;
-            left: 0;
-
-            height: 3px;
-
-            width: 0%;
-
-            background: #8b5cf6;
-
-            z-index: 9999;
-
-            transition: width 0.1s linear;
-
-        }
-
-
-        /* Curseur lumineux */
-
-        .cursor-glow {
-
-            position: fixed;
-
-            width: 300px;
-
-            height: 300px;
-
-            border-radius: 50%;
-
-            pointer-events: none;
-
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(139, 92, 246, 0.10),
-                    transparent 65%
-                );
-
-            transform: translate(-50%, -50%);
-
-            z-index: 0;
-
-        }
-
-
-        /* Sections */
-
+        /* Apparition des sections */
         .reveal {
-
             opacity: 0;
-
-            transform: translateY(35px);
-
-            transition:
-                opacity 0.8s ease,
-                transform 0.8s ease;
-
+            transform: translateY(15px);
+            transition: opacity .5s ease, transform .5s ease;
         }
-
 
         .reveal.active {
-
             opacity: 1;
-
             transform: translateY(0);
-
         }
 
-
-        /* Cartes */
-
-        .project-card,
-        .skill-card,
-        .interest-card {
-
-            transition:
-                transform 0.35s ease,
-                border-color 0.35s ease,
-                box-shadow 0.35s ease;
-
+        /* Effet au survol des cartes */
+        .card {
+            transition: border-color .2s ease;
         }
 
-
-        .project-card:hover,
-        .skill-card:hover,
-        .interest-card:hover {
-
-            transform:
-                translateY(-8px);
-
-            border-color: rgb(139 92 246);
-
-            box-shadow:
-                0 15px 40px
-                rgba(0, 0, 0, 0.35);
-
+        .card:hover {
+            border-color: #8b5cf6;
         }
 
-
-        /* Boutons */
-
+        /* Effet des boutons */
         .btn {
-
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
-
+            transition: background-color .2s ease, color .2s ease;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
 
-        .btn:hover {
+            .reveal,
+            .card,
+            .btn {
+                transition: none;
+            }
 
-            transform:
-                translateY(-3px);
-
-            box-shadow:
-                0 10px 30px
-                rgba(139, 92, 246, 0.25);
-
-        }
-
-
-        /* Texte qui clignote */
-
-        .typing-cursor {
-
-            display: inline-block;
-
-            width: 2px;
-
-            height: 1em;
-
-            background: #8b5cf6;
-
-            margin-left: 4px;
-
-            animation:
-                blink 0.8s infinite;
-
-        }
-
-
-        @keyframes blink {
-
-            0%,
-            50% {
+            .reveal {
                 opacity: 1;
+                transform: none;
             }
-
-            51%,
-            100% {
-                opacity: 0;
-            }
-
         }
-
-
-        /* Animation du menu */
-
-        #mobileMenu {
-
-            transition:
-                max-height 0.4s ease,
-                opacity 0.4s ease;
-
-        }
-
-
-        /* Sélection */
-
-        ::selection {
-
-            background: #8b5cf6;
-
-            color: white;
-
-        }
-
     </style>
-
 </head>
-
-
 
 <body class="bg-slate-950 text-slate-100">
 
+    <!-- NAVIGATION -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
 
-<!-- Barre de progression -->
-
-<div id="progressBar"></div>
-
-
-<!-- Halo de souris -->
-
-<div
-    id="cursorGlow"
-    class="cursor-glow hidden md:block">
-</div>
-
-
-
-<!-- ==================================================
-     NAVIGATION
-=================================================== -->
-
-<header
-    id="navbar"
-    class="fixed top-0 left-0 w-full z-50
-           bg-slate-950/70 backdrop-blur-xl
-           border-b border-slate-800
-           transition-all duration-300">
-
-    <nav
-        class="max-w-6xl mx-auto px-6 py-4
-               flex items-center justify-between">
-
-
-        <!-- Logo -->
-
-        <a
-            href="#accueil"
-            class="text-xl font-bold
-                   hover:text-violet-400
-                   transition">
-
-            <span class="text-violet-500">&lt;</span>
-
-            Lovis
-
-            <span class="text-violet-500">/&gt;</span>
-
-        </a>
-
-
-
-        <!-- Navigation desktop -->
-
-        <div
-            class="hidden md:flex items-center gap-8">
-
-            <a
-                href="#accueil"
-                class="nav-link text-slate-300
-                       hover:text-violet-400
-                       transition">
-
-                Accueil
-
+            <a href="#accueil" class="text-xl font-bold">
+                <span class="text-violet-500">&lt;</span>Lovis<span class="text-violet-500">/&gt;</span>
             </a>
 
-
-            <a
-                href="#apropos"
-                class="nav-link text-slate-300
-                       hover:text-violet-400
-                       transition">
-
-                À propos
-
-            </a>
-
-
-            <a
-                href="#competences"
-                class="nav-link text-slate-300
-                       hover:text-violet-400
-                       transition">
-
-                Compétences
-
-            </a>
-
-
-            <a
-                href="#parcours"
-                class="nav-link text-slate-300
-                       hover:text-violet-400
-                       transition">
-
-                Parcours
-
-            </a>
-
-
-            <a
-                href="#interets"
-                class="nav-link text-slate-300
-                       hover:text-violet-400
-                       transition">
-
-                Intérêts
-
-            </a>
-
-
-            <a
-                href="#contact"
-                class="btn px-4 py-2 rounded-lg
-                       bg-violet-600
-                       hover:bg-violet-700">
-
-                Contact
-
-            </a>
-
-        </div>
-
-
-
-        <!-- Bouton mobile -->
-
-        <button
-            id="menuButton"
-            class="md:hidden text-2xl
-                   text-slate-300
-                   hover:text-violet-400">
-
-            ☰
-
-        </button>
-
-    </nav>
-
-
-
-    <!-- Menu mobile -->
-
-    <div
-        id="mobileMenu"
-        class="hidden md:hidden
-               px-6 pb-5
-               bg-slate-950/95">
-
-        <div class="flex flex-col gap-4">
-
-            <a href="#accueil">Accueil</a>
-
-            <a href="#apropos">À propos</a>
-
-            <a href="#competences">Compétences</a>
-
-            <a href="#parcours">Parcours</a>
-
-            <a href="#interets">Intérêts</a>
-
-            <a href="#contact">Contact</a>
-
-        </div>
-
-    </div>
-
-</header>
-
-
-
-<main>
-
-
-
-<!-- ==================================================
-     HERO
-=================================================== -->
-
-<section
-    id="accueil"
-    class="min-h-screen flex items-center
-           pt-24 px-6 relative overflow-hidden">
-
-
-    <!-- Décoration -->
-
-    <div
-        class="absolute top-1/4 right-10
-               w-72 h-72
-               bg-violet-600/10
-               rounded-full blur-3xl
-               animate-pulse-slow">
-    </div>
-
-
-    <div
-        class="absolute bottom-20 left-10
-               w-52 h-52
-               bg-purple-600/10
-               rounded-full blur-3xl
-               animate-float">
-    </div>
-
-
-
-    <div
-        class="max-w-6xl mx-auto w-full
-               relative z-10">
-
-
-        <div class="max-w-4xl">
-
-
-            <!-- Petit texte -->
-
-            <p
-                class="text-violet-400 font-medium mb-5
-                       animate-fade-up"
-                style="animation-delay: 0.1s">
-
-                ÉTUDIANT EN DÉVELOPPEMENT INFORMATIQUE
-
-            </p>
-
-
-
-            <!-- Titre -->
-
-            <h1
-                class="text-5xl md:text-7xl
-                       font-bold tracking-tight
-                       mb-6 animate-fade-up"
-                style="animation-delay: 0.25s">
-
-                Lovis Ebeling
-
-            </h1>
-
-
-
-            <!-- Texte animé -->
-
-            <div
-                class="text-2xl md:text-3xl
-                       text-slate-300
-                       font-medium mb-6
-                       animate-fade-up"
-                style="animation-delay: 0.4s">
-
-                <span id="typingText"></span>
-
-                <span class="typing-cursor"></span>
-
+            <div class="hidden md:flex items-center gap-7">
+                <a href="#accueil" class="hover:text-violet-400">Accueil</a>
+                <a href="#apropos" class="hover:text-violet-400">À propos</a>
+                <a href="#competences" class="hover:text-violet-400">Compétences</a>
+                <a href="#parcours" class="hover:text-violet-400">Parcours</a>
+                <a href="#interets" class="hover:text-violet-400">Intérêts</a>
+                <a href="#contact" class="btn px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700">Contact</a>
             </div>
 
+            <button id="menuButton" class="md:hidden text-2xl" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+        </nav>
 
-
-            <p
-                class="text-lg md:text-xl
-                       text-slate-400
-                       leading-relaxed
-                       max-w-3xl mb-8
-                       animate-fade-up"
-                style="animation-delay: 0.55s">
-
-                Étudiant en deuxième année à l'IPI du groupe IGS,
-                je développe mes compétences en informatique à
-                travers mes études et différents projets.
-
-            </p>
-
-
-
-            <!-- Boutons -->
-
-            <div
-                class="flex flex-wrap gap-4
-                       animate-fade-up"
-                style="animation-delay: 0.7s">
-
-
-                <a
-                    href="#parcours"
-                    class="btn px-6 py-3 rounded-lg
-                           bg-violet-600
-                           hover:bg-violet-700
-                           font-medium">
-
-                    Mon parcours
-
-                </a>
-
-
-                <a
-                    href="#contact"
-                    class="btn px-6 py-3 rounded-lg
-                           border border-slate-700
-                           hover:border-violet-500
-                           hover:text-violet-400">
-
-                    Me contacter
-
-                </a>
-
+        <div id="mobileMenu" class="hidden md:hidden px-6 pb-5 bg-slate-950">
+            <div class="flex flex-col gap-4">
+                <a href="#accueil">Accueil</a>
+                <a href="#apropos">À propos</a>
+                <a href="#competences">Compétences</a>
+                <a href="#parcours">Parcours</a>
+                <a href="#interets">Intérêts</a>
+                <a href="#contact">Contact</a>
             </div>
-
-
         </div>
-
-    </div>
-
-
-    <!-- Indication scroll -->
-
-    <a
-        href="#apropos"
-        class="absolute bottom-8 left-1/2
-               -translate-x-1/2
-               text-slate-500
-               animate-bounce">
-
-        ↓
-
-    </a>
-
-</section>
+    </header>
 
 
+    <main>
 
-<!-- ==================================================
-     À PROPOS
-=================================================== -->
+        <!-- ACCUEIL -->
+        <section id="accueil" class="min-h-screen flex items-center pt-24 px-6 relative overflow-hidden">
 
-<section
-    id="apropos"
-    class="py-24 px-6 bg-slate-900">
+            <div class="absolute top-1/4 right-10 w-72 h-72 bg-violet-600/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 left-10 w-52 h-52 bg-purple-600/10 rounded-full blur-3xl"></div>
 
+            <div class="max-w-6xl mx-auto w-full relative z-10">
+                <div class="max-w-4xl">
 
-    <div class="max-w-6xl mx-auto reveal">
-
-
-        <div class="mb-12">
-
-            <p class="text-violet-400 font-medium mb-2">
-                À PROPOS
-            </p>
-
-            <h2
-                class="text-3xl md:text-4xl font-bold">
-
-                Mon profil
-
-            </h2>
-
-        </div>
-
-
-
-        <div
-            class="grid md:grid-cols-2
-                   gap-12">
-
-
-            <div>
-
-                <p
-                    class="text-slate-400
-                           leading-relaxed mb-5">
-
-                    Je suis Lovis Ebeling, étudiant en deuxième
-                    année de développement informatique à l'IPI
-                    du groupe IGS.
-
-                </p>
-
-
-                <p
-                    class="text-slate-400
-                           leading-relaxed mb-5">
-
-                    Mon objectif est de continuer à progresser
-                    dans le domaine du développement informatique
-                    en travaillant sur des projets concrets.
-
-                </p>
-
-
-                <p
-                    class="text-slate-400
-                           leading-relaxed">
-
-                    Je m'intéresse également au design et à
-                    l'architecture, ce qui me permet de porter
-                    une attention particulière à la conception
-                    des interfaces.
-
-                </p>
-
-            </div>
-
-
-
-            <!-- Informations -->
-
-            <div
-                class="grid sm:grid-cols-2 gap-4">
-
-
-                <div
-                    class="skill-card p-6 rounded-xl
-                           bg-slate-950
-                           border border-slate-800">
-
-                    <p
-                        class="text-violet-400
-                               text-sm mb-2">
-
-                        FORMATION
-
+                    <p class="text-violet-400 font-medium mb-5">
+                        ÉTUDIANT EN DÉVELOPPEMENT INFORMATIQUE
                     </p>
 
-                    <h3 class="font-bold text-lg">
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6">
+                        Lovis Ebeling
+                    </h1>
 
-                        IPI — Groupe IGS
+                    <p class="text-2xl md:text-3xl text-slate-300 font-medium mb-6">
+                        Développeur web & étudiant en informatique.
+                    </p>
 
-                    </h3>
+                    <p class="text-lg text-slate-400 leading-relaxed max-w-3xl mb-8">
+                        Étudiant en deuxième année à IGENSIA Tech, je m'intéresse
+                        particulièrement à la programmation et à la conception
+                        d'applications. Curieux et motivé, je souhaite mettre
+                        mes connaissances en pratique et continuer à développer
+                        mes compétences techniques.
+                    </p>
 
-                    <p class="text-slate-400 mt-2">
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#parcours" class="btn px-6 py-3 rounded-lg bg-violet-600 hover:bg-violet-700 font-medium">
+                            Mon parcours
+                        </a>
 
-                        2025 — aujourd'hui
+                        <a href="#contact" class="btn px-6 py-3 rounded-lg border border-slate-700 hover:border-violet-500 hover:text-violet-400">
+                            Me contacter
+                        </a>
+                    </div>
 
+                    <p class="text-slate-500 text-sm mt-8">
+                        À la recherche d'un stage pouvant éventuellement déboucher sur une alternance.
                     </p>
 
                 </div>
+            </div>
+
+            <a href="#apropos" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500">↓</a>
+        </section>
 
 
+        <!-- À PROPOS -->
+        <section id="apropos" class="py-24 px-6 bg-slate-900">
+            <div class="max-w-6xl mx-auto reveal">
 
-                <div
-                    class="skill-card p-6 rounded-xl
-                           bg-slate-950
-                           border border-slate-800">
+                <div class="mb-12">
+                    <p class="text-violet-400 font-medium mb-2">À PROPOS</p>
+                    <h2 class="text-3xl md:text-4xl font-bold">Mon profil</h2>
+                </div>
 
-                    <p
-                        class="text-violet-400
-                               text-sm mb-2">
+                <div class="grid md:grid-cols-2 gap-12">
 
-                        PROFIL
+                    <div>
+                        <p class="text-slate-400 leading-relaxed mb-5">
+                            Je suis Lovis Ebeling, étudiant en deuxième année
+                            de développement informatique à IGENSIA Tech,
+                            anciennement IPI, au sein du groupe IGENSIA.
+                        </p>
 
-                    </p>
+                        <p class="text-slate-400 leading-relaxed mb-5">
+                            Je m'intéresse particulièrement à la programmation
+                            et à la conception d'applications. J'aime découvrir
+                            de nouvelles technologies et mettre en pratique
+                            mes connaissances à travers différents projets.
+                        </p>
 
-                    <h3 class="font-bold text-lg">
+                        <p class="text-slate-400 leading-relaxed">
+                            Mon objectif est de continuer à progresser dans
+                            le développement informatique au sein d'une
+                            entreprise et de découvrir de nouvelles méthodes
+                            de travail.
+                        </p>
+                    </div>
 
-                        Développeur
+                    <div class="grid sm:grid-cols-2 gap-4">
 
-                    </h3>
+                        <div class="card p-6 rounded-xl bg-slate-950 border border-slate-800">
+                            <p class="text-violet-400 text-sm mb-2">FORMATION</p>
+                            <h3 class="font-bold text-lg">IGENSIA Tech</h3>
+                            <p class="text-slate-400 mt-2">B2 Développement</p>
+                        </div>
 
-                    <p class="text-slate-400 mt-2">
+                        <div class="card p-6 rounded-xl bg-slate-950 border border-slate-800">
+                            <p class="text-violet-400 text-sm mb-2">LOCALISATION</p>
+                            <h3 class="font-bold text-lg">Blagnac</h3>
+                            <p class="text-slate-400 mt-2">France</p>
+                        </div>
 
-                        Étudiant
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    </p>
+
+        <!-- COMPÉTENCES -->
+        <section id="competences" class="py-24 px-6">
+            <div class="max-w-6xl mx-auto reveal">
+
+                <div class="mb-12">
+                    <p class="text-violet-400 font-medium mb-2">COMPÉTENCES</p>
+                    <h2 class="text-3xl md:text-4xl font-bold">Mes compétences techniques</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-violet-400 text-2xl mb-4">&lt;/&gt;</div>
+                        <h3 class="text-xl font-semibold mb-3">Programmation</h3>
+                        <ul class="text-slate-400 space-y-2">
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>PHP</li>
+                            <li>JavaScript</li>
+                            <li>TypeScript</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-violet-400 text-2xl mb-4">🌐</div>
+                        <h3 class="text-xl font-semibold mb-3">Développement web</h3>
+                        <ul class="text-slate-400 space-y-2">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>PHP</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-violet-400 text-2xl mb-4">⚙️</div>
+                        <h3 class="text-xl font-semibold mb-3">Outils</h3>
+                        <ul class="text-slate-400 space-y-2">
+                            <li>Git / GitHub</li>
+                            <li>Visual Studio Code</li>
+                            <li>MySQL</li>
+                        </ul>
+                    </div>
 
                 </div>
 
+                <div class="mt-8 grid sm:grid-cols-2 gap-5">
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-semibold text-lg mb-2">Curiosité</h3>
+                        <p class="text-slate-400">Toujours intéressé par la découverte de nouvelles technologies.</p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-semibold text-lg mb-2">Créativité</h3>
+                        <p class="text-slate-400">Intérêt pour la conception et la recherche de solutions.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PARCOURS -->
+        <section id="parcours" class="py-24 px-6 bg-slate-900">
+            <div class="max-w-6xl mx-auto reveal">
+
+                <div class="mb-12">
+                    <p class="text-violet-400 font-medium mb-2">PARCOURS</p>
+                    <h2 class="text-3xl md:text-4xl font-bold">Formation & expériences</h2>
+                </div>
+
+                <div class="space-y-10">
+
+                    <div class="relative pl-8 border-l border-violet-500">
+                        <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-violet-500"></div>
+                        <p class="text-violet-400 text-sm mb-1">2025 — aujourd'hui</p>
+                        <h3 class="text-xl font-bold">IGENSIA Tech — Groupe IGENSIA</h3>
+                        <p class="text-slate-400 mt-2">
+                            Étudiant en deuxième année de développement informatique (B2 DEV).
+                            Anciennement IPI.
+                        </p>
+                    </div>
+
+                    <div class="relative pl-8 border-l border-slate-700">
+                        <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-slate-700"></div>
+                        <p class="text-violet-400 text-sm mb-1">2013 — 2025</p>
+                        <h3 class="text-xl font-bold">Le Ferradou</h3>
+                        <p class="text-slate-400 mt-2">
+                            Baccalauréat général : Numérique et Sciences Informatiques,
+                            Mathématiques et Humanités, Littérature et Philosophie.
+                        </p>
+                    </div>
+
+                    <div class="relative pl-8 border-l border-slate-700">
+                        <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-slate-700"></div>
+                        <p class="text-violet-400 text-sm mb-1">Stage d'observation — 3e</p>
+                        <h3 class="text-xl font-bold">PROS</h3>
+                        <p class="text-slate-400 mt-2">
+                            Découverte du fonctionnement d'une entreprise spécialisée
+                            dans le développement informatique et observation du
+                            travail quotidien des professionnels du secteur.
+                        </p>
+                    </div>
+
+                    <div class="relative pl-8 border-l border-slate-700">
+                        <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-slate-700"></div>
+                        <p class="text-violet-400 text-sm mb-1">Stage d'observation — 2de</p>
+                        <h3 class="text-xl font-bold">Essence Grise</h3>
+                        <p class="text-slate-400 mt-2">
+                            Découverte du métier de menuisier.
+                        </p>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-slate-700"></div>
+                        <p class="text-violet-400 text-sm mb-1">Job d'été</p>
+                        <h3 class="text-xl font-bold">GTV-Van</h3>
+                        <p class="text-slate-400 mt-2">
+                            Expérience dans le commerce automobile :
+                            préparation de colis, gestion des commandes
+                            et ajout de produits sur le site internet.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- LANGUES -->
+        <section class="py-24 px-6">
+            <div class="max-w-6xl mx-auto reveal">
+
+                <div class="mb-12">
+                    <p class="text-violet-400 font-medium mb-2">LANGUES</p>
+                    <h2 class="text-3xl md:text-4xl font-bold">Langues parlées</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-xl">Allemand</h3>
+                        <p class="text-violet-400 mt-2">Natif</p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-xl">Français</h3>
+                        <p class="text-violet-400 mt-2">Natif</p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-xl">Anglais</h3>
+                        <p class="text-violet-400 mt-2">C1</p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-xl">Espagnol</h3>
+                        <p class="text-violet-400 mt-2">A2</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CENTRES D'INTÉRÊT -->
+        <section id="interets" class="py-24 px-6 bg-slate-900">
+            <div class="max-w-6xl mx-auto reveal">
+
+                <div class="mb-12">
+                    <p class="text-violet-400 font-medium mb-2">EN DEHORS DU CODE</p>
+                    <h2 class="text-3xl md:text-4xl font-bold">Centres d'intérêt</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                    <div class="card p-6 rounded-xl bg-slate-950 border border-slate-800">
+                        <div class="text-3xl mb-4">🥋</div>
+                        <h3 class="font-bold text-lg">Karaté</h3>
+                        <p class="text-slate-400 mt-2">
+                            Ceinture noire et arbitrage en compétition.
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-950 border border-slate-800">
+                        <div class="text-3xl mb-4">🎨</div>
+                        <h3 class="font-bold text-lg">Design & architecture</h3>
+                        <p class="text-slate-400 mt-2">
+                            Intérêt pour le design et l'architecture.
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-950 border border-slate-800">
+                        <div class="text-3xl mb-4">♟️</div>
+                        <h3 class="font-bold text-lg">Échecs</h3>
+                        <p class="text-slate-400 mt-2">
+                            Pratique des échecs — 750 Elo.
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl bg-slate-950 border border-slate-800">
+                        <div class="text-3xl mb-4">📚</div>
+                        <h3 class="font-bold text-lg">Lecture</h3>
+                        <p class="text-slate-400 mt-2">
+                            Fantasy et science-fiction.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-24 px-6">
+            <div class="max-w-4xl mx-auto text-center reveal">
+
+                <p class="text-violet-400 font-medium mb-2">CONTACT</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-5">Me contacter</h2>
+
+                <p class="text-slate-400 mb-10">
+                    Vous souhaitez me contacter pour un stage,
+                    un projet ou simplement échanger ?
+                </p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                    <a href="mailto:lovis.ebeling@yahoo.com"
+                       class="card p-5 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-2xl mb-3">✉️</div>
+                        <h3 class="font-semibold mb-1">Email</h3>
+                        <p class="text-sm text-slate-400 break-all">
+                            lovis.ebeling@yahoo.com
+                        </p>
+                    </a>
+
+                    <a href="tel:+33771125373"
+                       class="card p-5 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-2xl mb-3">📞</div>
+                        <h3 class="font-semibold mb-1">Téléphone</h3>
+                        <p class="text-sm text-slate-400">07 71 12 53 73</p>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/lovis-ebeling-b146173bb/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="card p-5 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-2xl mb-3">in</div>
+                        <h3 class="font-semibold mb-1">LinkedIn</h3>
+                        <p class="text-sm text-slate-400">Mon profil</p>
+                    </a>
+
+                    <a href="https://github.com/lovisebeling"
+                       target="_blank" rel="noopener noreferrer"
+                       class="card p-5 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-2xl mb-3">⌘</div>
+                        <h3 class="font-semibold mb-1">GitHub</h3>
+                        <p class="text-sm text-slate-400">Mes projets</p>
+                    </a>
+
+                </div>
+
+                <p class="text-slate-500 text-sm mt-6">
+                    Blagnac, France
+                </p>
 
             </div>
+        </section>
 
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-slate-500">© 2026 Lovis Ebeling</p>
+            <p class="text-slate-500">Étudiant en développement informatique</p>
         </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==================================================
-     COMPÉTENCES
-=================================================== -->
-
-<section
-    id="competences"
-    class="py-24 px-6">
-
-
-    <div class="max-w-6xl mx-auto reveal">
-
-
-        <div class="mb-12">
-
-            <p class="text-violet-400 font-medium mb-2">
-
-                COMPÉTENCES
-
-            </p>
-
-            <h2
-                class="text-3xl md:text-4xl font-bold">
-
-                Ce que j'apprends
-
-            </h2>
-
-        </div>
-
-
-
-        <div
-            class="grid sm:grid-cols-2
-                   lg:grid-cols-4 gap-5">
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <div
-                    class="text-violet-400
-                           text-2xl mb-4">
-
-                    &lt;/&gt;
-
-                </div>
-
-                <h3 class="text-xl font-semibold mb-2">
-
-                    HTML / CSS
-
-                </h3>
-
-                <p class="text-slate-400">
-
-                    Création de pages web et interfaces
-                    responsives.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <div
-                    class="text-violet-400
-                           text-2xl mb-4">
-
-                    JS
-
-                </div>
-
-                <h3 class="text-xl font-semibold mb-2">
-
-                    JavaScript
-
-                </h3>
-
-                <p class="text-slate-400">
-
-                    Développement de fonctionnalités
-                    interactives.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <div
-                    class="text-violet-400
-                           text-2xl mb-4">
-
-                    PHP
-
-                </div>
-
-                <h3 class="text-xl font-semibold mb-2">
-
-                    PHP / SQL
-
-                </h3>
-
-                <p class="text-slate-400">
-
-                    Développement backend et manipulation
-                    de bases de données.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <div
-                    class="text-violet-400
-                           text-2xl mb-4">
-
-                    Git
-
-                </div>
-
-                <h3 class="text-xl font-semibold mb-2">
-
-                    Git
-
-                </h3>
-
-                <p class="text-slate-400">
-
-                    Gestion et suivi des versions des projets.
-
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==================================================
-     PARCOURS
-=================================================== -->
-
-<section
-    id="parcours"
-    class="py-24 px-6 bg-slate-900">
-
-
-    <div class="max-w-6xl mx-auto reveal">
-
-
-        <div class="mb-12">
-
-            <p class="text-violet-400 font-medium mb-2">
-
-                PARCOURS
-
-            </p>
-
-            <h2
-                class="text-3xl md:text-4xl font-bold">
-
-                Formation & expériences
-
-            </h2>
-
-        </div>
-
-
-
-        <div class="space-y-10">
-
-
-            <!-- IPI -->
-
-            <div
-                class="relative pl-8
-                       border-l border-violet-500
-                       group">
-
-                <div
-                    class="absolute -left-2 top-1
-                           w-4 h-4 rounded-full
-                           bg-violet-500
-                           group-hover:scale-150
-                           transition">
-
-                </div>
-
-
-                <p
-                    class="text-violet-400
-                           text-sm mb-1">
-
-                    2025 — aujourd'hui
-
-                </p>
-
-
-                <h3 class="text-xl font-bold">
-
-                    IPI — Groupe IGS
-
-                </h3>
-
-
-                <p class="text-slate-400 mt-2">
-
-                    Étudiant en développement informatique.
-
-                </p>
-
-            </div>
-
-
-
-            <!-- Ferradou -->
-
-            <div
-                class="relative pl-8
-                       border-l border-slate-700
-                       group">
-
-                <div
-                    class="absolute -left-2 top-1
-                           w-4 h-4 rounded-full
-                           bg-slate-700
-                           group-hover:bg-violet-500
-                           group-hover:scale-150
-                           transition">
-
-                </div>
-
-
-                <p
-                    class="text-violet-400
-                           text-sm mb-1">
-
-                    2013 — 2025
-
-                </p>
-
-
-                <h3 class="text-xl font-bold">
-
-                    Le Ferradou — Blagnac
-
-                </h3>
-
-
-                <p class="text-slate-400 mt-2">
-
-                    Parcours scolaire.
-
-                </p>
-
-            </div>
-
-
-
-            <!-- PROS -->
-
-            <div
-                class="relative pl-8
-                       border-l border-slate-700
-                       group">
-
-                <div
-                    class="absolute -left-2 top-1
-                           w-4 h-4 rounded-full
-                           bg-slate-700
-                           group-hover:bg-violet-500
-                           group-hover:scale-150
-                           transition">
-
-                </div>
-
-
-                <p
-                    class="text-violet-400
-                           text-sm mb-1">
-
-                    Stage d'observation
-
-                </p>
-
-
-                <h3 class="text-xl font-bold">
-
-                    PROS
-
-                </h3>
-
-
-                <p class="text-slate-400 mt-2">
-
-                    Stage d'observation effectué en troisième.
-
-                </p>
-
-            </div>
-
-
-
-            <!-- Essence Grise -->
-
-            <div
-                class="relative pl-8 group">
-
-                <div
-                    class="absolute -left-2 top-1
-                           w-4 h-4 rounded-full
-                           bg-slate-700
-                           group-hover:bg-violet-500
-                           group-hover:scale-150
-                           transition">
-
-                </div>
-
-
-                <p
-                    class="text-violet-400
-                           text-sm mb-1">
-
-                    Stage d'observation
-
-                </p>
-
-
-                <h3 class="text-xl font-bold">
-
-                    Essence Grise
-
-                </h3>
-
-
-                <p class="text-slate-400 mt-2">
-
-                    Stage d'observation de seconde
-                    dans le domaine de la menuiserie.
-
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==================================================
-     LANGUES
-=================================================== -->
-
-<section
-    class="py-24 px-6">
-
-
-    <div class="max-w-6xl mx-auto reveal">
-
-
-        <div class="mb-12">
-
-            <p class="text-violet-400 font-medium mb-2">
-
-                LANGUES
-
-            </p>
-
-            <h2
-                class="text-3xl md:text-4xl font-bold">
-
-                Langues parlées
-
-            </h2>
-
-        </div>
-
-
-
-        <div
-            class="grid sm:grid-cols-2
-                   lg:grid-cols-4 gap-5">
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <h3 class="font-bold text-xl">
-
-                    Allemand
-
-                </h3>
-
-                <p class="text-violet-400 mt-2">
-
-                    Natif
-
-                </p>
-
-            </div>
-
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <h3 class="font-bold text-xl">
-
-                    Français
-
-                </h3>
-
-                <p class="text-violet-400 mt-2">
-
-                    Courant
-
-                </p>
-
-            </div>
-
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <h3 class="font-bold text-xl">
-
-                    Anglais
-
-                </h3>
-
-                <p class="text-violet-400 mt-2">
-
-                    Très bon
-
-                </p>
-
-            </div>
-
-
-
-            <div class="skill-card p-6 rounded-xl
-                        bg-slate-900
-                        border border-slate-800">
-
-                <h3 class="font-bold text-xl">
-
-                    Espagnol
-
-                </h3>
-
-                <p class="text-violet-400 mt-2">
-
-                    Basique
-
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==================================================
-     CENTRES D'INTÉRÊT
-=================================================== -->
-
-<section
-    id="interets"
-    class="py-24 px-6 bg-slate-900">
-
-
-    <div class="max-w-6xl mx-auto reveal">
-
-
-        <div class="mb-12">
-
-            <p class="text-violet-400 font-medium mb-2">
-
-                EN DEHORS DU CODE
-
-            </p>
-
-            <h2
-                class="text-3xl md:text-4xl font-bold">
-
-                Centres d'intérêt
-
-            </h2>
-
-        </div>
-
-
-
-        <div
-            class="grid sm:grid-cols-2
-                   lg:grid-cols-4 gap-5">
-
-
-            <div class="interest-card p-6 rounded-xl
-                        bg-slate-950
-                        border border-slate-800">
-
-                <div class="text-3xl mb-4">
-
-                    🥋
-
-                </div>
-
-                <h3 class="font-bold text-lg">
-
-                    Karaté
-
-                </h3>
-
-                <p class="text-slate-400 mt-2">
-
-                    Ceinture noire et arbitrage
-                    en compétition.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="interest-card p-6 rounded-xl
-                        bg-slate-950
-                        border border-slate-800">
-
-                <div class="text-3xl mb-4">
-
-                    🎨
-
-                </div>
-
-                <h3 class="font-bold text-lg">
-
-                    Design & architecture
-
-                </h3>
-
-                <p class="text-slate-400 mt-2">
-
-                    Intérêt pour le design et
-                    l'architecture.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="interest-card p-6 rounded-xl
-                        bg-slate-950
-                        border border-slate-800">
-
-                <div class="text-3xl mb-4">
-
-                    ♟
-
-                </div>
-
-                <h3 class="font-bold text-lg">
-
-                    Échecs
-
-                </h3>
-
-                <p class="text-slate-400 mt-2">
-
-                    Logique, stratégie et réflexion.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="interest-card p-6 rounded-xl
-                        bg-slate-950
-                        border border-slate-800">
-
-                <div class="text-3xl mb-4">
-
-                    📚
-
-                </div>
-
-                <h3 class="font-bold text-lg">
-
-                    Lecture
-
-                </h3>
-
-                <p class="text-slate-400 mt-2">
-
-                    Découverte de nouveaux univers
-                    et nouvelles idées.
-
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ==================================================
-     CONTACT
-=================================================== -->
-
-<section
-    id="contact"
-    class="py-24 px-6">
-
-
-    <div
-        class="max-w-3xl mx-auto
-               text-center reveal">
-
-
-        <p class="text-violet-400 font-medium mb-2">
-
-            CONTACT
-
-        </p>
-
-
-        <h2
-            class="text-3xl md:text-4xl
-                   font-bold mb-5">
-
-            Me contacter
-
-        </h2>
-
-
-        <p
-            class="text-slate-400 mb-10">
-
-            Vous souhaitez me contacter pour un stage,
-            un projet ou simplement échanger ?
-
-        </p>
-
-
-        <!-- Informations de contact -->
-
-        <div
-            class="grid sm:grid-cols-3 gap-4 mb-8">
-
-
-            <!-- Email -->
-
-            <a
-                href="mailto:lovis.ebeling@yahoo.com"
-                class="group p-5 rounded-xl
-                       bg-slate-900
-                       border border-slate-800
-                       hover:border-violet-500
-                       transition">
-
-                <div
-                    class="text-2xl mb-3
-                           group-hover:scale-110
-                           transition">
-
-                    ✉️
-
-                </div>
-
-                <h3 class="font-semibold mb-1">
-
-                    Email
-
-                </h3>
-
-                <p
-                    class="text-sm text-slate-400
-                           break-all">
-
-                    lovis.ebeling@yahoo.com
-
-                </p>
-
-            </a>
-
-
-
-            <!-- Téléphone -->
-
-            <a
-                href="tel:+33771125373"
-                class="group p-5 rounded-xl
-                       bg-slate-900
-                       border border-slate-800
-                       hover:border-violet-500
-                       transition">
-
-                <div
-                    class="text-2xl mb-3
-                           group-hover:scale-110
-                           transition">
-
-                    📞
-
-                </div>
-
-                <h3 class="font-semibold mb-1">
-
-                    Téléphone
-
-                </h3>
-
-                <p class="text-sm text-slate-400">
-
-                    07 71 12 53 73
-
-                </p>
-
-            </a>
-
-
-
-            <!-- LinkedIn -->
-
-            <a
-                href="https://www.linkedin.com/in/lovis-ebeling-b146173bb/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group p-5 rounded-xl
-                       bg-slate-900
-                       border border-slate-800
-                       hover:border-violet-500
-                       transition">
-
-                <div
-                    class="text-2xl mb-3
-                           group-hover:scale-110
-                           transition">
-
-                    in
-
-                </div>
-
-                <h3 class="font-semibold mb-1">
-
-                    LinkedIn
-
-                </h3>
-
-                <p class="text-sm text-slate-400">
-
-                    Mon profil
-
-                </p>
-
-            </a>
-
-
-        </div>
-
-
-        <!-- Bouton email -->
-
-        <a
-            href="mailto:lovis.ebeling@yahoo.com"
-            class="btn inline-block
-                   px-6 py-3 rounded-lg
-                   bg-violet-600
-                   hover:bg-violet-700
-                   font-medium">
-
-            Envoyer un email
-
-        </a>
-
-
-    </div>
-
-</section>
-
-
-<!-- ==================================================
-     FOOTER
-=================================================== -->
-
-<footer
-    class="border-t border-slate-800
-           py-8 px-6">
-
-
-    <div
-        class="max-w-6xl mx-auto
-               flex flex-col md:flex-row
-               items-center justify-between
-               gap-4">
-
-
-        <p class="text-slate-500">
-
-            © 2026 Lovis Ebeling
-
-        </p>
-
-
-        <p class="text-slate-500">
-
-            Étudiant en développement informatique
-
-        </p>
-
-    </div>
-
-</footer>
-
-
-
-<!-- ==================================================
-     JAVASCRIPT
-=================================================== -->
-
-<script>
-
-
-/* =====================================================
-   TEXTE ANIMÉ
-===================================================== */
-
-const texts = [
-
-    "Développeur web.",
-    "Étudiant en informatique.",
-    "Passionné par la technologie."
-
-];
-
-let textIndex = 0;
-
-let charIndex = 0;
-
-let deleting = false;
-
-
-function typeEffect() {
-
-    const element =
-        document.getElementById("typingText");
-
-    const currentText =
-        texts[textIndex];
-
-
-    if (!deleting) {
-
-        element.textContent =
-            currentText.substring(
-                0,
-                charIndex + 1
-            );
-
-        charIndex++;
-
-
-        if (charIndex === currentText.length) {
-
-            deleting = true;
-
-            setTimeout(typeEffect, 1800);
-
-            return;
-
-        }
-
-    }
-
-    else {
-
-        element.textContent =
-            currentText.substring(
-                0,
-                charIndex - 1
-            );
-
-        charIndex--;
-
-
-        if (charIndex === 0) {
-
-            deleting = false;
-
-            textIndex =
-                (textIndex + 1) % texts.length;
-
-        }
-
-    }
-
-
-    const speed =
-        deleting ? 45 : 75;
-
-
-    setTimeout(typeEffect, speed);
-
-}
-
-
-typeEffect();
-
-
-
-/* =====================================================
-   MENU MOBILE
-===================================================== */
-
-const menuButton =
-    document.getElementById("menuButton");
-
-const mobileMenu =
-    document.getElementById("mobileMenu");
-
-
-menuButton.addEventListener(
-    "click",
-    () => {
-
-        mobileMenu.classList.toggle("hidden");
-
-    }
-);
-
-
-document
-    .querySelectorAll("#mobileMenu a")
-    .forEach(link => {
-
-        link.addEventListener(
-            "click",
-            () => {
-
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Menu mobile
+        const menuButton = document.getElementById("menuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuButton.addEventListener("click", () => {
+            const isOpen = mobileMenu.classList.toggle("hidden");
+            menuButton.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        // Fermer le menu après avoir choisi une section
+        document.querySelectorAll("#mobileMenu a").forEach(link => {
+            link.addEventListener("click", () => {
                 mobileMenu.classList.add("hidden");
-
-            }
-        );
-
-    });
-
-
-
-/* =====================================================
-   ANIMATION AU SCROLL
-===================================================== */
-
-const reveals =
-    document.querySelectorAll(".reveal");
-
-
-const observer =
-    new IntersectionObserver(
-
-        (entries) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("active");
-
-                }
-
+                menuButton.setAttribute("aria-expanded", "false");
             });
+        });
 
-        },
+        // Apparition discrète des sections au défilement
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
 
-        {
-            threshold: 0.15
-        }
-
-    );
-
-
-reveals.forEach(
-    element => observer.observe(element)
-);
-
-
-
-/* =====================================================
-   BARRE DE PROGRESSION
-===================================================== */
-
-const progressBar =
-    document.getElementById("progressBar");
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        const scrollTop =
-            window.scrollY;
-
-        const documentHeight =
-            document.documentElement.scrollHeight
-            - window.innerHeight;
-
-
-        const progress =
-            (scrollTop / documentHeight) * 100;
-
-
-        progressBar.style.width =
-            progress + "%";
-
-    }
-);
-
-
-
-/* =====================================================
-   EFFET DU HEADER AU SCROLL
-===================================================== */
-
-const navbar =
-    document.getElementById("navbar");
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (window.scrollY > 30) {
-
-            navbar.classList.add(
-                "shadow-lg"
-            );
-
-            navbar.classList.add(
-                "bg-slate-950/95"
-            );
-
-        }
-
-        else {
-
-            navbar.classList.remove(
-                "shadow-lg"
-            );
-
-            navbar.classList.remove(
-                "bg-slate-950/95"
-            );
-
-        }
-
-    }
-);
-
-
-
-/* =====================================================
-   HALO QUI SUIT LA SOURIS
-===================================================== */
-
-const cursorGlow =
-    document.getElementById("cursorGlow");
-
-
-document.addEventListener(
-    "mousemove",
-    (event) => {
-
-        cursorGlow.style.left =
-            event.clientX + "px";
-
-        cursorGlow.style.top =
-            event.clientY + "px";
-
-    }
-);
-
-
-</script>
-
+        document.querySelectorAll(".reveal").forEach(section => {
+            observer.observe(section);
+        });
+    </script>
 
 </body>
 </html>
